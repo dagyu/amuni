@@ -94,8 +94,9 @@ tests/test.sh      # uses a throwaway home folder and installs nothing
 shellcheck -x init.sh bin/amuni lib/*.sh tests/*.sh
 ```
 
-On GitHub, the tests also install everything on a clean Mac, twice, and check that
-the second run changes nothing.
+`gh workflow run ci` starts the full check on GitHub: it installs everything on a
+clean Mac, twice, and checks that the second run changes nothing. It never starts by
+itself.
 
 The scripts must work with Bash 3.2, the version that macOS ships.
 

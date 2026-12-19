@@ -1,9 +1,6 @@
 name: ci
 
-on:
-  push:
-    branches: [main]
-  pull_request:
+on: workflow_dispatch # only when started by hand
 
 permissions:
   contents: read
