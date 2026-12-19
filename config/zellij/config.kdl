@@ -9,6 +9,8 @@ show_startup_tips false
 session_serialization false
 
 // UI Adjustments
+// A full border around each pane: since 0.45 the default is only a title line
+pane_frame_style "full"
 ui {
     pane_frames {
         rounded_corners true
