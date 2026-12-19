@@ -107,6 +107,7 @@ before="$(snapshot)"
 amuni init || fail "second init"
 check "second init changes nothing" [ "$before" = "$(snapshot)" ]
 check "and says so" said "Nothing to change"
+check "and lists what it checked" said "= $HOME/.config/helix/config.toml"
 amuni update || fail "update"
 check "update changes nothing" [ "$before" = "$(snapshot)" ]
 

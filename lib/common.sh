@@ -7,6 +7,7 @@ NOTES=""   # things left for the user to do, printed at the end
 BACKUP_DIR="$HOME/.local/state/amuni/backups/$(date +%Y%m%d-%H%M%S)-$$"
 
 step() { printf '==> %s\n' "$*"; }
+already() { printf '  = %s\n' "$*"; } # nothing to do
 changed() {
   CHANGES=$((CHANGES + 1))
   printf '  + %s\n' "$*"
@@ -29,7 +30,7 @@ sync_repo() {
     git -C "$ROOT" status --short --untracked-files=no >&2
     die "$ROOT has uncommitted changes: commit or discard them, then retry"
   fi
-  git -C "$ROOT" pull --quiet --ff-only ||
+  git -C "$ROOT" pull --ff-only ||
     die "could not update $ROOT (no network, or local commits that diverged)"
 }
 
@@ -39,7 +40,10 @@ backup_path() { printf '%s/%s' "$BACKUP_DIR" "${1#"$HOME"/}"; }
 # link SOURCE TARGET: make TARGET a symlink to SOURCE, backing up what is there.
 link() {
   local source="$1" target="$2" backup
-  if [ -L "$target" ] && [ "$(readlink "$target")" = "$source" ]; then return; fi
+  if [ -L "$target" ] && [ "$(readlink "$target")" = "$source" ]; then
+    already "$target"
+    return
+  fi
 
   if [ -e "$target" ] || [ -L "$target" ]; then
     backup="$(backup_path "$target")"
@@ -94,7 +98,10 @@ managed_block() {
 
   wanted="$begin"$'\n'"$text"$'\n'"$end"
   if [ -n "$rest" ]; then wanted="$wanted"$'\n'"$rest"; fi
-  if [ "$wanted" = "$current" ]; then return; fi
+  if [ "$wanted" = "$current" ]; then
+    already "$file"
+    return
+  fi
 
   if [ -e "$file" ]; then
     backup="$(backup_path "$file")"

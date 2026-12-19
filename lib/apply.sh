@@ -16,6 +16,7 @@ apply() {
   step "Checking packages"
   os_install_packages
   install_oh_my_zsh
+  step "Checking optional tools"
   install_optional_tools
 
   step "Checking configs"
@@ -27,8 +28,12 @@ apply() {
 }
 
 install_oh_my_zsh() {
-  if [ -d "$HOME/.oh-my-zsh" ]; then return; fi
-  if git clone --quiet --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"; then
+  step "Checking oh-my-zsh"
+  if [ -d "$HOME/.oh-my-zsh" ]; then
+    already "oh-my-zsh"
+    return
+  fi
+  if git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"; then
     changed "installed oh-my-zsh"
   else
     failed "oh-my-zsh could not be installed"

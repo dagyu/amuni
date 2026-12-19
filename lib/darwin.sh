@@ -20,23 +20,29 @@ os_setup() {
 
 # Installs what is missing and never upgrades what is there.
 os_install_packages() {
-  local brewfile="$ROOT/packages/Brewfile" pair skip=""
+  local brewfile="$ROOT/packages/Brewfile" pair skip="" report
 
   # Homebrew refuses to install over apps that were downloaded by hand.
   for pair in kitty:kitty zen:Zen docker-desktop:Docker; do
-    if [ -d "$APPLICATIONS/${pair#*:}.app" ]; then skip="$skip ${pair%%:*}"; fi
+    if [ -d "$APPLICATIONS/${pair#*:}.app" ]; then
+      skip="$skip ${pair%%:*}"
+      already "${pair#*:}.app"
+    fi
   done
   export HOMEBREW_BUNDLE_CASK_SKIP="${skip# }"
 
-  if HOMEBREW_NO_AUTO_UPDATE=1 brew bundle check --no-upgrade --file="$brewfile" >/dev/null 2>&1; then
+  if report="$(HOMEBREW_NO_AUTO_UPDATE=1 brew bundle check --verbose --no-upgrade --file="$brewfile" 2>&1)"; then
+    already "everything in packages/Brewfile"
     return
   fi
+  echo "  Missing:"
+  printf '%s\n' "$report" | grep '^→' || printf '%s\n' "$report"
   if brew trust --help >/dev/null 2>&1; then # Homebrew 7 and later
     if ! { brew tap oven-sh/bun && brew trust --formula oven-sh/bun/bun; }; then
       failed "Homebrew could not trust the bun tap"
     fi
   fi
-  if brew bundle install --no-upgrade --file="$brewfile"; then
+  if brew bundle install --verbose --no-upgrade --file="$brewfile"; then
     changed "installed the missing packages"
   else
     failed "some packages could not be installed (see above)"

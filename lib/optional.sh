@@ -78,8 +78,15 @@ ask_optional_tools() {
 install_optional_tools() {
   local tool
   for tool in $OPTIONAL_TOOLS; do
-    if [ "$(choice_of "$tool")" != yes ] || "find_$tool"; then continue; fi
-    step "Installing $(label_of "$tool")"
+    if "find_$tool"; then
+      already "$(label_of "$tool")"
+      continue
+    fi
+    if [ "$(choice_of "$tool")" != yes ]; then
+      already "$(label_of "$tool"): not chosen"
+      continue
+    fi
+    echo "  Installing $(label_of "$tool")"
     if "install_$tool"; then
       changed "installed $(label_of "$tool")"
     else
