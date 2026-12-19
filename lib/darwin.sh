@@ -18,7 +18,8 @@ os_setup() {
   die "Homebrew is missing: run init.sh, which installs it"
 }
 
-# Installs what is missing and never upgrades what is there.
+# Installs what is missing without upgrading the other packages in the Brewfile.
+# Homebrew may still upgrade the dependencies of what it installs.
 os_install_packages() {
   local brewfile="$ROOT/packages/Brewfile" pair skip="" report
 

@@ -34,8 +34,9 @@ amuni init --ask   # also ask again about the optional tools
 
 You can run these as often as you like: what is already in place is left alone.
 
-- **Packages** are installed if missing, and never upgraded or removed. Use
-  `brew upgrade` for that.
+- **Packages** are installed if missing. The ones already installed are not upgraded
+  or removed: use `brew upgrade` for that. Homebrew may still upgrade libraries they
+  share, such as node, when a new package needs a later version.
 - **Your existing files** are moved to `~/.local/state/amuni/backups` before being
   replaced.
 - **Optional tools** are asked about once. The answers are in
