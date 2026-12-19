@@ -8,7 +8,8 @@ TMP="$(cd -P "$(mktemp -d)" && pwd)"
 trap 'rm -rf "$TMP"' EXIT
 
 export HOME="$TMP/home dir" # the space is on purpose
-export AMUNI_REPO="$TMP/origin" AMUNI_APPLICATIONS="$TMP/Applications"
+export AMUNI_REPO="$TMP/origin" AMUNI_WORKFLOW_REPO="$TMP/workflow"
+export AMUNI_APPLICATIONS="$TMP/Applications"
 export PATH="$TMP/stubs:/usr/bin:/bin:/usr/sbin:/sbin"
 export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.invalid
 export GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.invalid
@@ -55,7 +56,11 @@ esac
 STUB
 cat >"$TMP/stubs/curl" <<'STUB'
 #!/bin/bash
-echo 'mkdir -p "$HOME/.local/bin"; touch "$HOME/.local/bin/claude"; chmod +x "$HOME/.local/bin/claude"'
+cat <<'INSTALLER'
+mkdir -p "$HOME/.local/bin"
+printf '#!/bin/bash\necho "$*" >>"%s/claude.log"\n' "$(dirname "$HOME")" >"$HOME/.local/bin/claude"
+chmod +x "$HOME/.local/bin/claude"
+INSTALLER
 STUB
 chmod +x "$TMP/stubs/"*
 cat >"$TMP/terminal.exp" <<'EXPECT'
@@ -75,6 +80,12 @@ mkdir "$AMUNI_REPO"
 git -C "$AMUNI_REPO" init --quiet -b main
 git -C "$AMUNI_REPO" add -A
 git -C "$AMUNI_REPO" commit --quiet -m initial
+
+mkdir -p "$AMUNI_WORKFLOW_REPO/src"
+echo cli >"$AMUNI_WORKFLOW_REPO/src/index.ts"
+git -C "$AMUNI_WORKFLOW_REPO" init --quiet -b main
+git -C "$AMUNI_WORKFLOW_REPO" add -A
+git -C "$AMUNI_WORKFLOW_REPO" commit --quiet -m initial
 
 # ---- a machine that already has some setup ----------------------------------
 mkdir -p "$HOME/.config/helix"
@@ -100,6 +111,7 @@ check "git aliases available" git config --global --includes alias.template
 check "local git settings win" [ "$(git config --global --includes init.defaultBranch)" = local ]
 check "questions skipped without a terminal" said "Claude Code was skipped"
 check "no choice recorded" [ ! -e "$HOME/.config/amuni/choices" ]
+check "no workflow without Claude Code" [ ! -e "$HOME/.local/bin/workflow" ]
 check "zen explained" said "Zen: open it once"
 
 # ---- second run changes nothing ---------------------------------------------
@@ -120,8 +132,26 @@ check_not "not asked twice" said "Install "
 with_terminal y "'$HOME/.local/bin/amuni' init --ask" || fail "init --ask"
 check "--ask asks again" said "Install Claude Code?"
 check "yes installs" [ -x "$HOME/.local/bin/claude" ]
+check "workflow command linked" links_to "$HOME/.local/bin/workflow" "$HOME/.local/share/workflow/src/index.ts"
+check "workflow skills installed" grep -q '^plugin install workflow ' "$TMP/claude.log"
 with_terminal y "'$HOME/.local/bin/amuni' init --ask" || fail "init --ask again"
 check_not "installed tools are never asked" said "Install Claude Code?"
+
+# ---- workflow ---------------------------------------------------------------
+: >"$TMP/claude.log"
+before="$(snapshot)"
+amuni update || fail "update with workflow"
+check "workflow left alone when current" [ "$before" = "$(snapshot)" ]
+check_not "skills not reinstalled when current" [ -s "$TMP/claude.log" ]
+echo new >"$AMUNI_WORKFLOW_REPO/src/index.ts"
+git -C "$AMUNI_WORKFLOW_REPO" commit --quiet -am new
+amuni update || fail "update with a new workflow"
+check "new workflow command" grep -qx new "$HOME/.local/bin/workflow"
+check "new workflow skills" grep -q '^plugin install workflow ' "$TMP/claude.log"
+rm "$HOME/.local/bin/workflow"
+ln -s "$AMUNI_WORKFLOW_REPO/src/index.ts" "$HOME/.local/bin/workflow"
+amuni update || fail "update with another workflow"
+check "another copy of workflow is kept" links_to "$HOME/.local/bin/workflow" "$AMUNI_WORKFLOW_REPO/src/index.ts"
 
 # ---- zen, once it has a profile ---------------------------------------------
 zen="$HOME/Library/Application Support/zen"

@@ -34,8 +34,11 @@ jobs:
           fetch-depth: 0
       - name: Put the commit under test on main, the branch amuni follows
         run: git checkout -B main
-      - name: First run
-        run: /bin/bash < init.sh
+      - name: First run, with Claude Code
+        run: |
+          mkdir -p ~/.config/amuni
+          echo claude=yes > ~/.config/amuni/choices
+          /bin/bash < init.sh
       - name: Second run changes nothing
         run: |
           ~/.local/bin/amuni update | tee second-run.txt
@@ -44,4 +47,6 @@ jobs:
         run: |
           zellij setup --check
           hx --health typescript
+          ~/.local/bin/workflow --version
+          ~/.local/bin/claude plugin list | grep -F workflow@workflow
           zsh -i -c 'whence -w toggle_theme && test "$EDITOR" = hx'

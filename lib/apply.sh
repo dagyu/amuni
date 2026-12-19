@@ -8,6 +8,8 @@ OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
 . "$ROOT/lib/$OS.sh"
 # shellcheck source=lib/optional.sh
 . "$ROOT/lib/optional.sh"
+# shellcheck source=lib/workflow.sh
+. "$ROOT/lib/workflow.sh"
 
 apply() {
   os_setup
@@ -18,6 +20,7 @@ apply() {
   install_oh_my_zsh
   step "Checking optional tools"
   install_optional_tools
+  install_workflow
 
   step "Checking configs"
   apply_configs

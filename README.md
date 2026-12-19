@@ -21,6 +21,7 @@ rather than run it as it is.
 | **Tools** | git, [bun](https://bun.sh), gh, lazygit, fzf, ripgrep, jq |
 | **Apps** | [Zen Browser](https://zen-browser.app), Docker Desktop |
 | **If you say yes** | Claude Code, Flutter, Rust, Go |
+| **With Claude Code** | [workflow](https://github.com/dagyu/skills-marketplace), a command and a set of skills |
 
 kitty and zellij follow the light or dark mode of macOS. `toggle_theme` switches it.
 
@@ -41,6 +42,8 @@ You can run these as often as you like: what is already in place is left alone.
   replaced.
 - **Optional tools** are asked about once. The answers are in
   `~/.config/amuni/choices`.
+- **workflow** follows its own repo, so `amuni update` also gets its latest version.
+  If you already have another copy of the `workflow` command, it is left alone.
 
 ### Left to do by hand
 
@@ -62,6 +65,7 @@ and runs `amuni init`.
 | `lib/` | The steps, with everything specific to macOS in `darwin.sh` |
 | `packages/Brewfile` | What is always installed |
 | `lib/optional.sh` | What is installed if you say yes |
+| `lib/workflow.sh` | The workflow command and skills |
 | `config/` | The configs |
 
 **helix, zellij and kitty** configs are symlinks into the repo. Editing one edits
