@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Must run on the Bash 3.2 that macOS ships.
+set -euo pipefail
+
+usage() {
+  cat <<'USAGE'
+amunì! ("let's go" in Sicilian)
+
+Usage:
+  amuni init [--ask]   Get the latest setup and apply it
+  amuni update         The same as `amuni init`
+  amuni help           Show this help
+
+Options:
+  --ask   Ask again about the optional tools that are not installed
+USAGE
+}
+
+# Follow the ~/.local/bin/amuni link back to the checkout.
+self="$0"
+if [ -L "$self" ]; then self="$(readlink "$self")"; fi
+ROOT="$(cd -P "$(dirname "$self")/.." && pwd)"
+
+# shellcheck source=lib/common.sh
+. "$ROOT/lib/common.sh"
+
+command="${1:-help}"
+[ $# -eq 0 ] || shift
+
+case "$command" in
+  init | update)
+    sync_repo
+    # Start again from the files just pulled, not the ones already loaded.
+    exec "$ROOT/bin/amuni" apply "$@"
+    ;;
+  apply) # internal: applies the checkout as it is, without pulling
+    ASK_AGAIN=no
+    for arg in "$@"; do
+      case "$arg" in
+        --ask) ASK_AGAIN=yes ;;
+        *) die "unknown option: $arg" ;;
+      esac
+    done
+    # shellcheck source=lib/apply.sh
+    . "$ROOT/lib/apply.sh"
+    apply
+    ;;
+  help | -h | --help) usage ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac

@@ -1,0 +1,58 @@
+# Shared zsh setup, sourced from ~/.zshrc by a block that amuni manages.
+# Secrets and machine-specific settings belong in ~/.zshrc, below that block.
+
+export LANG=en_US.UTF-8
+
+# ---- PATH: every entry is added only if the tool is there -------------------
+typeset -U path PATH
+
+for _amuni_brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  if [[ -x $_amuni_brew ]]; then
+    eval "$($_amuni_brew shellenv)"
+    break
+  fi
+done
+unset _amuni_brew
+
+[[ -r $HOME/.cargo/env ]] && source "$HOME/.cargo/env"
+# (N/) drops the entries that are not existing directories
+path=(
+  $HOME/.bun/bin(N/)
+  $path
+  /usr/local/go/bin(N/)
+  $HOME/go/bin(N/)
+  $HOME/.local/flutter/bin(N/)
+  $HOME/.pub-cache/bin(N/)
+  $HOME/.local/bin(N/)
+)
+
+# ---- oh-my-zsh --------------------------------------------------------------
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="robbyrussell"
+plugins=(git virtualenv)
+[[ -r $ZSH/oh-my-zsh.sh ]] && source "$ZSH/oh-my-zsh.sh"
+
+# ---- editor and aliases -----------------------------------------------------
+export EDITOR=hx
+alias vim=hx
+alias rl='source "$HOME/.zshrc"'
+alias zj=zellij
+alias za='zellij attach --create' # attach to a session, or create it
+
+# ---- light/dark -------------------------------------------------------------
+# kitty follows macOS, and zellij follows kitty.
+if [[ $OSTYPE == darwin* ]]; then
+  toggle_theme() {
+    osascript -e 'tell application "System Events" to tell appearance preferences to set dark mode to not dark mode'
+  }
+fi
+
+# ---- completions and plugins (syntax highlighting has to come last) ---------
+[[ -s $HOME/.bun/_bun ]] && source "$HOME/.bun/_bun"
+if [[ -n $HOMEBREW_PREFIX ]]; then
+  for _amuni_plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+    _amuni_plugin="$HOMEBREW_PREFIX/share/$_amuni_plugin/$_amuni_plugin.zsh"
+    [[ -r $_amuni_plugin ]] && source "$_amuni_plugin"
+  done
+  unset _amuni_plugin
+fi

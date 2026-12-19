@@ -1,0 +1,109 @@
+# Helix keeps its own selection-first editing model; options and custom mappings
+# below bring over habits from a previous Neovim setup.
+theme = "vague" # ported from vague.nvim, see themes/vague.toml
+
+[editor]
+line-number = "relative"
+cursorline = true
+cursorcolumn = true
+rulers = [80]
+text-width = 80
+true-color = true
+color-modes = true
+bufferline = "multiple"      # buffers stand in for nvim tabs
+popup-border = "all"
+completion-timeout = 50
+end-of-line-diagnostics = "hint" # like virtual_text
+
+[editor.inline-diagnostics]
+cursor-line = "warning"      # full message under the cursor line
+
+[editor.cursor-shape]
+normal = "block"
+insert = "bar"
+select = "block"
+
+[editor.indent-guides]
+render = true
+character = "▎"
+
+[editor.soft-wrap]
+enable = true
+
+[editor.lsp]
+display-inlay-hints = true
+display-progress-messages = true
+
+[editor.statusline]         # lualine's default layout
+left = ["mode", "spinner", "version-control", "diagnostics", "file-name", "file-modification-indicator"]
+right = ["selections", "register", "file-encoding", "file-line-ending", "file-type", "position-percentage", "position"]
+mode.normal = "NORMAL"
+mode.insert = "INSERT"
+mode.select = "SELECT"
+
+# ---------------------------------------------------------------- normal mode
+[keys.normal]
+"{" = "goto_prev_paragraph"
+"}" = "goto_next_paragraph"
+K = "hover"                  # was keep_selections, now on <space>K
+L = ":toggle lsp.display-inlay-hints"
+F2 = "rename_symbol"
+esc = ["collapse_selection", "keep_primary_selection"]
+tab = "goto_next_buffer"     # C-i still jumps forward in kitty
+S-tab = "goto_previous_buffer"
+"Cmd-p" = "file_picker"
+"Cmd-b" = "file_explorer"
+"Cmd-." = "code_action"
+"Cmd-i" = "signature_help"
+# Multicursor. C-d: select a word first (e.g. `miw`), then add next matches.
+"C-S-up" = "copy_selection_on_prev_line"
+"C-S-down" = "copy_selection_on_next_line"
+"C-d" = ["search_selection", "select_mode", "extend_search_next", "normal_mode"]
+
+[keys.normal.g]
+o = "goto_type_definition"
+
+[keys.normal."]"]
+c = "goto_next_change"
+[keys.normal."["]
+c = "goto_prev_change"
+
+[keys.normal.space]
+K = "keep_selections"
+
+[keys.normal.space.f]        # telescope
+f = "file_picker"
+g = "file_picker"            # respects .gitignore
+l = "global_search"
+b = "buffer_picker"
+h = "command_palette"
+
+[keys.normal.space.x]        # trouble
+x = "workspace_diagnostics_picker"
+X = "diagnostics_picker"
+
+[keys.normal.space.c]        # comment toggling stays on C-c
+s = "symbol_picker"
+l = "goto_reference"
+
+[keys.normal.space.t]        # tabs -> buffers
+n = ":new"
+c = ":buffer-close"
+
+[keys.normal.space.h]        # git
+r = ":reset-diff-change"
+b = ":echo %sh{git blame -L %{cursor_line},%{cursor_line} --date=short -- '%{buffer_name}'}"
+g = [":write-all", ":new", ":insert-output lazygit", ":buffer-close!", ":redraw", ":reload-all"]
+
+[keys.normal.space.l]        # language servers
+r = ":lsp-restart"
+s = ":lsp-stop"
+
+# ---------------------------------------------------------------- select mode
+[keys.select]
+"{" = "goto_prev_paragraph"
+"}" = "goto_next_paragraph"
+"C-S-up" = "copy_selection_on_prev_line"
+"C-S-down" = "copy_selection_on_next_line"
+"C-d" = ["search_selection", "extend_search_next"]
+"Cmd-." = "code_action"

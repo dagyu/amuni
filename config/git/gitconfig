@@ -1,0 +1,8 @@
+# Shared git settings, included from ~/.gitconfig.
+# Identity (user.name, user.email) belongs in ~/.gitconfig, not here.
+[alias]
+	hist = log --pretty=format:'%C(yellow)[%ad]%C(reset) %C(green)[%h]%C(reset) | %C(red)%s %C(bold red){{%an}}%C(reset) %C(blue)%d%C(reset)' --graph --date=short
+	ignore = "!gi() { curl -sL \"https://www.toptal.com/developers/gitignore/api/list\" | sed \"s/,/\\n/g\" |  fzf --multi | tr \"\\n\" \",\" | sed \"s/,$//\" | xargs -I {} curl -sL \"https://www.toptal.com/developers/gitignore/api/{}\" > .gitignore; }; gi"
+	template = "!f() { git clone --depth 1 -b $2 --single-branch $1 $3; }; f"
+[init]
+	defaultBranch = main

@@ -1,0 +1,116 @@
+# Port of vague.nvim (https://github.com/vague-theme/vague.nvim)
+# Original palette: MIT License, Copyright (c) 2024 Alberto Hernandez. See NOTICE.
+"attribute" = "constant"
+"comment" = { fg = "comment", modifiers = ["italic"] }
+"constant" = "constant"
+"constant.builtin" = { fg = "number", modifiers = ["bold"] }
+"constant.character" = { fg = "string", modifiers = ["italic"] }
+"constant.character.escape" = "keyword"
+"constant.numeric" = "number"
+"constructor" = "constant"
+"function" = "func"
+"function.macro" = "constant"
+"keyword" = "keyword"
+"keyword.control.import" = "constant"
+"keyword.control.return" = { fg = "keyword", modifiers = ["italic"] }
+"keyword.directive" = "constant"
+"keyword.operator" = "keyword"
+"label" = "keyword"
+"namespace" = "constant"
+"operator" = "operator"
+"punctuation" = "fg"
+"punctuation.special" = "keyword"
+"string" = { fg = "string", modifiers = ["italic"] }
+"string.regexp" = "keyword"
+"string.special.url" = "func"
+"string.special.symbol" = "constant"
+"tag" = "builtin"
+"type" = "type"
+"type.builtin" = { fg = "builtin", modifiers = ["bold"] }
+"variable" = "fg"
+"variable.builtin" = "builtin"
+"variable.other.member" = "builtin"
+"variable.parameter" = "parameter"
+
+"markup.heading" = { fg = "keyword", modifiers = ["bold"] }
+"markup.bold" = { modifiers = ["bold"] }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.strikethrough" = { fg = "comment", modifiers = ["crossed_out"] }
+"markup.link.text" = "string"
+"markup.link.url" = { fg = "string", underline = { style = "line" } }
+"markup.list" = "func"
+"markup.quote" = "comment"
+"markup.raw" = "constant"
+
+"diff.plus" = "plus"
+"diff.delta" = "delta"
+"diff.minus" = "error"
+
+"ui.background" = { fg = "fg", bg = "bg" }
+"ui.text" = "fg"
+"ui.text.focus" = { fg = "constant", bg = "line" }
+"ui.text.directory" = "hint"
+"ui.text.inactive" = "comment"
+"ui.cursor" = { modifiers = ["reversed"] }
+"ui.cursor.primary" = { modifiers = ["reversed"] }
+"ui.cursor.match" = { fg = "fg", bg = "search" }
+"ui.cursorline.primary" = { bg = "line" }
+"ui.cursorcolumn.primary" = { bg = "line" }
+"ui.selection" = { bg = "visual" }
+"ui.selection.primary" = { bg = "search" }
+"ui.linenr" = "comment"
+"ui.linenr.selected" = "fg"
+"ui.statusline" = { fg = "fg", bg = "inactive_bg" }
+"ui.statusline.inactive" = { fg = "comment", bg = "inactive_bg" }
+"ui.statusline.normal" = { fg = "bg", bg = "keyword", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "bg", bg = "plus", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "bg", bg = "parameter", modifiers = ["bold"] }
+"ui.bufferline" = { fg = "comment", bg = "line" }
+"ui.bufferline.active" = { fg = "bg", bg = "fg" }
+"ui.popup" = { fg = "fg", bg = "bg" }
+"ui.window" = "border"
+"ui.help" = { fg = "fg", bg = "inactive_bg" }
+"ui.menu" = { fg = "fg", bg = "inactive_bg" }
+"ui.menu.selected" = { fg = "constant", bg = "search" }
+"ui.menu.scroll" = { fg = "comment", bg = "line" }
+"ui.virtual" = "comment"
+"ui.virtual.ruler" = { bg = "line" }
+"ui.virtual.whitespace" = "line"
+"ui.virtual.indent-guide" = "line"
+"ui.virtual.inlay-hint" = { fg = "comment", modifiers = ["italic"] }
+"ui.virtual.jump-label" = { fg = "warning", modifiers = ["bold"] }
+
+"error" = { fg = "error", modifiers = ["bold"] }
+"warning" = { fg = "warning", modifiers = ["bold"] }
+"info" = "constant"
+"hint" = "hint"
+"diagnostic.error" = { underline = { color = "error", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "warning", style = "curl" } }
+"diagnostic.info" = { underline = { color = "constant", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "hint", style = "curl" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+
+[palette]
+bg = "#141415"
+inactive_bg = "#1c1c24"
+fg = "#cdcdcd"
+border = "#878787"
+line = "#252530"
+comment = "#606079"
+builtin = "#b4d4cf"
+func = "#c48282"
+string = "#e8b589"
+number = "#e0a363"
+constant = "#aeaed1"
+parameter = "#bb9dbd"
+visual = "#333738"
+error = "#d8647e"
+warning = "#f3be7c"
+hint = "#7e98e8"
+operator = "#90a0b5"
+keyword = "#6e94b2"
+type = "#9bb4bc"
+search = "#405065"
+plus = "#7fa563"
+delta = "#f3be7c"

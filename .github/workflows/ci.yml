@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: brew install shellcheck gitleaks
+      - run: shellcheck -x init.sh bin/amuni lib/*.sh tests/*.sh
+      - name: Look for secrets in the whole history
+        run: gitleaks git --no-banner --redact .
+      - run: /bin/bash tests/test.sh
+
+  # The real thing: install everything on a clean Mac, then do it again.
+  install:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      AMUNI_REPO: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Put the commit under test on main, the branch amuni follows
+        run: git checkout -B main
+      - name: First run
+        run: /bin/bash < init.sh
+      - name: Second run changes nothing
+        run: |
+          ~/.local/bin/amuni update | tee second-run.txt
+          grep -F "Nothing to change" second-run.txt
+      - name: The configs load
+        run: |
+          zellij setup --check
+          hx --health typescript
+          zsh -i -c 'whence -w toggle_theme && test "$EDITOR" = hx'

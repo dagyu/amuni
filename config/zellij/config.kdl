@@ -1,0 +1,40 @@
+// Follow the terminal's light/dark mode (zellij 0.44.2 or later).
+// Do not add a `theme` line: it would turn the automatic switching off.
+theme_dark "catppuccin-frappe"
+theme_light "catppuccin-latte"
+
+default_layout "compact"
+show_startup_tips false
+// Avoid that a session is resurrectable
+session_serialization false
+
+// UI Adjustments
+ui {
+    pane_frames {
+        rounded_corners true
+    }
+}
+
+// Mouse support and copy-on-select
+mouse_mode true
+copy_on_select true
+
+// Keybindings - Simplifying common actions
+keybinds {
+
+    normal {
+        bind "Alt 1" { GoToTab 1; }
+        bind "Alt 2" { GoToTab 2; }
+        bind "Alt 3" { GoToTab 3; }
+        bind "Alt n" { NewPane; }
+        bind "Alt h" { MoveFocusOrTab "Left"; }
+        bind "Alt l" { MoveFocusOrTab "Right"; }
+
+        // 2. Unbind the default session trigger from Ctrl + o
+        unbind "Ctrl o"
+
+        // 3. Map Ctrl + s to open the Session mode
+        bind "Ctrl s" { SwitchToMode "session"; }
+    }
+
+}

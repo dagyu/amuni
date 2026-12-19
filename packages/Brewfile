@@ -1,0 +1,25 @@
+# Installed on every Mac. Optional tools are asked for: see lib/optional.sh.
+
+# Shell and terminal
+brew "git"
+brew "zellij"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+cask "kitty"
+
+# Editor and its language servers
+brew "helix"
+brew "typescript-language-server"
+brew "vscode-langservers-extracted" # HTML, CSS and JSON
+
+# Tools
+brew "oven-sh/bun/bun"
+brew "fzf"     # used by `git ignore`
+brew "gh"
+brew "jq"
+brew "lazygit" # used by Helix: space h g
+brew "ripgrep"
+
+# Apps
+cask "docker-desktop"
+cask "zen"

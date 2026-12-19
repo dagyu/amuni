@@ -1,0 +1,53 @@
+# Servers are found on PATH; packages/Brewfile installs the ones that macOS and
+# the language toolchains do not provide.
+#
+# Keep project-specific languages in `.helix/languages.toml` inside the project:
+# Helix merges that file with this one.
+[language-server.clangd]
+args = ["--background-index", "--clang-tidy", "--header-insertion=never", "--completion-style=detailed"]
+config = { fallbackFlags = ["-std=c23", "-x", "c"] }
+
+# Format on save wherever the server can.
+[[language]]
+name = "c"
+file-types = ["c", "h"] # .h is C, not C++
+auto-format = true
+[language.debugger]
+name = "lldb-dap"
+transport = "stdio"
+command = "xcrun" # finds lldb-dap in Xcode or the command line tools
+args = ["lldb-dap"]
+[[language.debugger.templates]]
+name = "binary"
+request = "launch"
+completion = [{ name = "binary", completion = "filename" }]
+args = { program = "{0}" }
+[[language.debugger.templates]]
+name = "attach"
+request = "attach"
+completion = ["pid"]
+args = { pid = "{0}" }
+
+[[language]]
+name = "cpp"
+file-types = ["cc", "hh", "c++", "cpp", "hpp", "ipp", "tpp", "cxx", "hxx", "ixx", "txx", "ino", "C", "H", "cu", "cuh", "cppm", "h++", "ii", "inl"]
+auto-format = true
+
+[[language]]
+name = "typescript"
+auto-format = true
+[[language]]
+name = "tsx"
+auto-format = true
+[[language]]
+name = "javascript"
+auto-format = true
+[[language]]
+name = "jsx"
+auto-format = true
+[[language]]
+name = "html"
+auto-format = true
+[[language]]
+name = "dart"
+auto-format = true
