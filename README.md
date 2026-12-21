@@ -20,7 +20,7 @@ rather than run it as it is.
 | **Editor** | [Helix](https://helix-editor.com), with language servers for TypeScript, HTML, CSS and JSON |
 | **Tools** | git, [bun](https://bun.sh), gh, lazygit, fzf, ripgrep, jq |
 | **Apps** | [Zen Browser](https://zen-browser.app), Docker Desktop |
-| **If you say yes** | Claude Code, Flutter, Rust, Go |
+| **If you say yes** | Claude Code, Xcode and [CocoaPods](https://cocoapods.org), Flutter, Rust, Go |
 | **With Claude Code** | [workflow](https://github.com/dagyu/skills-marketplace), a command and a set of skills |
 
 kitty and zellij follow the light or dark mode of macOS. `toggle_theme` switches it.
@@ -51,7 +51,9 @@ You can run these as often as you like: what is already in place is left alone.
 - Open Zen once, then run `amuni update` to apply its preferences. Install its
   extensions yourself, or sign in to Sync.
 - Set your git identity with `git config --global user.name` and `user.email`.
-- For Flutter, install Xcode and Android Studio.
+- For Xcode, sign in to the App Store first: amuni installs it from there, with
+  [mas](https://github.com/mas-cli/mas). Then open it once, to accept its license.
+- For Flutter, install Android Studio.
 
 ## How it works
 

@@ -52,3 +52,17 @@ os_install_packages() {
 
 os_install_go() { brew install go gopls; }
 os_install_flutter() { brew install --cask flutter; }
+
+# Xcode comes from the App Store, through `mas`, so you must be signed in to it.
+XCODE_APP_STORE_ID=497799835
+os_has_xcode() { [ -d "$APPLICATIONS/Xcode.app" ]; }
+os_install_xcode() {
+  if ! os_has_xcode; then
+    has mas || brew install mas || return 1
+    if ! mas install "$XCODE_APP_STORE_ID"; then
+      note "Xcode: sign in to the App Store, then run \`amuni update\`"
+      return 1
+    fi
+  fi
+  has pod || brew install cocoapods
+}

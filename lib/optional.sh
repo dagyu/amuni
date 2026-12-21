@@ -4,19 +4,25 @@
 # A tool NAME has find_NAME (succeeds if it is already there), install_NAME and
 # a line in label_of. Answers are kept in CHOICES as NAME=yes|no.
 
-OPTIONAL_TOOLS="claude flutter rust go"
+OPTIONAL_TOOLS="claude xcode flutter rust go"
 CHOICES="$HOME/.config/amuni/choices"
 
 # This script does not read ~/.zshrc, so tools may be installed but not on PATH.
 find_claude() { has claude || [ -x "$HOME/.local/bin/claude" ]; }
 install_claude() { run_installer https://claude.ai/install.sh bash; }
 
+find_xcode() { os_has_xcode && has pod; }
+install_xcode() {
+  os_install_xcode &&
+    note "Xcode: open it once to accept its license and install its components"
+}
+
 find_flutter() {
   has flutter || [ -x "$HOME/.local/flutter/bin/flutter" ] || [ -x "$HOME/flutter/bin/flutter" ]
 }
 install_flutter() {
   os_install_flutter &&
-    note "Flutter: install Xcode and Android Studio yourself, then run \`flutter doctor\`"
+    note "Flutter: install Android Studio yourself, then run \`flutter doctor\`"
 }
 
 find_rust() { has cargo || [ -x "$HOME/.cargo/bin/cargo" ]; }
@@ -39,6 +45,7 @@ run_installer() {
 label_of() {
   case "$1" in
     claude) echo "Claude Code" ;;
+    xcode) echo "Xcode and CocoaPods" ;;
     flutter) echo "Flutter" ;;
     rust) echo "Rust" ;;
     go) echo "Go" ;;

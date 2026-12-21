@@ -68,7 +68,7 @@ set timeout 60
 spawn -noecho bash -c [lindex $argv 1]
 expect {
   -re {Install Claude Code\? \[y/N\] } { send "[lindex $argv 0]\r"; exp_continue }
-  -re {Install [A-Za-z]+\? \[y/N\] } { send "n\r"; exp_continue }
+  -re {Install [^?]+\? \[y/N\] } { send "n\r"; exp_continue }
   timeout { exit 99 }
   eof
 }
