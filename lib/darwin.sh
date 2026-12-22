@@ -24,7 +24,7 @@ os_install_packages() {
   local brewfile="$ROOT/packages/Brewfile" pair skip="" report
 
   # Homebrew refuses to install over apps that were downloaded by hand.
-  for pair in kitty:kitty zen:Zen docker-desktop:Docker; do
+  for pair in kitty:kitty zen:Zen; do
     if [ -d "$APPLICATIONS/${pair#*:}.app" ]; then
       skip="$skip ${pair%%:*}"
       already "${pair#*:}.app"

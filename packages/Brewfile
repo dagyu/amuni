@@ -18,8 +18,8 @@ brew "fzf"     # used by `git ignore`
 brew "gh"
 brew "jq"
 brew "lazygit" # used by Helix: space h g
+brew "podman"
 brew "ripgrep"
 
 # Apps
-cask "docker-desktop"
 cask "zen"

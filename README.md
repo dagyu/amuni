@@ -18,8 +18,8 @@ rather than run it as it is.
 |---|---|
 | **Terminal** | [kitty](https://sw.kovidgoyal.net/kitty/), [zellij](https://zellij.dev), zsh with [oh-my-zsh](https://ohmyz.sh), autosuggestions and syntax highlighting |
 | **Editor** | [Helix](https://helix-editor.com), with language servers for TypeScript, HTML, CSS and JSON |
-| **Tools** | git, [bun](https://bun.sh), gh, lazygit, fzf, ripgrep, jq |
-| **Apps** | [Zen Browser](https://zen-browser.app), Docker Desktop |
+| **Tools** | git, [bun](https://bun.sh), gh, lazygit, fzf, ripgrep, jq, [podman](https://podman.io) |
+| **Apps** | [Zen Browser](https://zen-browser.app) |
 | **If you say yes** | Claude Code, Xcode and [CocoaPods](https://cocoapods.org), Flutter, Rust, Go |
 | **With Claude Code** | [workflow](https://github.com/dagyu/skills-marketplace), a command and a set of skills |
 
@@ -47,7 +47,8 @@ You can run these as often as you like: what is already in place is left alone.
 
 ### Left to do by hand
 
-- Open Docker Desktop once, to accept its terms.
+- Run `podman machine init --now` once, to create and start the virtual machine that
+  runs the containers. After a restart, `podman machine start` is enough.
 - Open Zen once, then run `amuni update` to apply its preferences. Install its
   extensions yourself, or sign in to Sync.
 - Set your git identity with `git config --global user.name` and `user.email`.
