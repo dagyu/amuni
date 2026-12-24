@@ -18,7 +18,7 @@ rather than run it as it is.
 |---|---|
 | **Terminal** | [kitty](https://sw.kovidgoyal.net/kitty/), [zellij](https://zellij.dev), zsh with [oh-my-zsh](https://ohmyz.sh), autosuggestions and syntax highlighting |
 | **Editor** | [Helix](https://helix-editor.com), with language servers for TypeScript, HTML, CSS and JSON |
-| **Tools** | git, [bun](https://bun.sh), gh, lazygit, fzf, ripgrep, jq, [podman](https://podman.io) |
+| **Tools** | git, [bun](https://bun.sh), gh, lazygit, fzf, ripgrep, jq, [podman](https://podman.io), podman-compose |
 | **Apps** | [Zen Browser](https://zen-browser.app) |
 | **If you say yes** | Claude Code, Xcode and [CocoaPods](https://cocoapods.org), Flutter, Rust, Go |
 | **With Claude Code** | [workflow](https://github.com/dagyu/skills-marketplace), a command and a set of skills |

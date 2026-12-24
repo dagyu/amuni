@@ -19,6 +19,7 @@ brew "gh"
 brew "jq"
 brew "lazygit" # used by Helix: space h g
 brew "podman"
+brew "podman-compose"
 brew "ripgrep"
 
 # Apps
